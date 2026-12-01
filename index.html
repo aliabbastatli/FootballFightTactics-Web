@@ -29,9 +29,51 @@
       .msg b { color: #ffd152; }
       .btn { margin-top: 22px; padding: 12px 28px; font-size: 17px; border-radius: 10px; border: 0;
         background: #2f7a45; color: #fff; font-weight: 600; }
-      #loading .bar { width: min(420px, 70vw); height: 12px; border-radius: 6px; background: #1f2630; overflow: hidden; margin-top: 8px; }
-      #loading .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2f7a45, #ffd152); transition: width 0.2s; }
-      #loading .pct { margin-top: 10px; font-size: 14px; opacity: 0.7; }
+      @font-face { font-family: "Rajdhani"; src: url("TemplateData/rajdhani-bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+      @font-face { font-family: "Barlow"; src: url("TemplateData/barlow-medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+
+      /* ---- Yükleme ekranı: stadyum, sahada kaleye yuvarlanan top ---- */
+      #loading { background:
+          radial-gradient(ellipse 60% 45% at 12% -8%, rgba(255, 244, 214, 0.20), transparent 70%),
+          radial-gradient(ellipse 60% 45% at 88% -8%, rgba(255, 244, 214, 0.20), transparent 70%),
+          radial-gradient(ellipse 90% 70% at 50% 115%, rgba(16, 185, 129, 0.22), transparent 70%),
+          repeating-linear-gradient(90deg, rgba(255,255,255,0.018) 0 60px, rgba(0,0,0,0.0) 60px 120px),
+          #070c18;
+        transition: opacity 0.5s ease; font-family: "Barlow", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+      #loading.hide { opacity: 0; pointer-events: none; }
+      #loading .brand { font-family: "Rajdhani", sans-serif; font-weight: 700; letter-spacing: 3px;
+        font-size: clamp(26px, 5.2vw, 52px); color: #fcd34d; text-shadow: 0 2px 18px rgba(245, 158, 11, 0.35); line-height: 1; }
+      #loading .sub { font-size: clamp(11px, 1.6vw, 15px); letter-spacing: 4px; color: #94a3b8; margin-top: 8px; text-transform: uppercase; }
+
+      .pitch { position: relative; width: min(560px, 78vw); height: 54px; margin-top: clamp(18px, 5vh, 40px);
+        border-radius: 14px; overflow: visible;
+        background: repeating-linear-gradient(90deg, #14532d 0 28px, #166534 28px 56px);
+        box-shadow: inset 0 0 0 2px rgba(255,255,255,0.55), 0 10px 30px rgba(0,0,0,0.45); }
+      .pitch .lit { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 14px 0 0 14px;
+        background: repeating-linear-gradient(90deg, #16a34a 0 28px, #22c55e 28px 56px); opacity: 0.85; }
+      .pitch .line { position: absolute; left: 50%; top: 2px; bottom: 2px; width: 2px; margin-left: -1px; background: rgba(255,255,255,0.55); }
+      .pitch .circle { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+        border: 2px solid rgba(255,255,255,0.55); border-radius: 50%; box-sizing: border-box; }
+      .pitch .box { position: absolute; top: 12px; bottom: 12px; width: 18px; border: 2px solid rgba(255,255,255,0.55); box-sizing: border-box; }
+      .pitch .box.l { left: 0; border-left: 0; } .pitch .box.r { right: 0; border-right: 0; }
+      .pitch .goal { position: absolute; right: -16px; top: 13px; width: 16px; height: 28px; border: 2px solid #f8fafc; border-left: 0;
+        border-radius: 0 4px 4px 0; box-sizing: border-box;
+        background: repeating-linear-gradient(45deg, rgba(255,255,255,0.35) 0 2px, transparent 2px 6px),
+                    repeating-linear-gradient(-45deg, rgba(255,255,255,0.35) 0 2px, transparent 2px 6px); }
+      .pitch .goal.net { animation: net 0.5s ease-out; }
+      @keyframes net { 0% { transform: scaleX(1); } 40% { transform: scaleX(1.7); transform-origin: left; } 100% { transform: scaleX(1); } }
+      .ball { position: absolute; top: 50%; left: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+        filter: drop-shadow(0 3px 3px rgba(0,0,0,0.45)); will-change: transform; }
+      .pct { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: clamp(30px, 5vw, 46px); color: #f1f5f9;
+        margin-top: 18px; line-height: 1; font-variant-numeric: tabular-nums; }
+      .stage { font-size: clamp(12px, 1.7vw, 15px); color: #34d399; margin-top: 6px; letter-spacing: 0.5px; min-height: 18px; }
+      .tip { font-size: clamp(12px, 1.6vw, 14px); color: #94a3b8; margin-top: clamp(14px, 4vh, 30px); max-width: min(560px, 80vw);
+        min-height: 2.6em; transition: opacity 0.4s ease; }
+      .tip b { color: #fcd34d; font-weight: 500; }
+      .goal-text { position: absolute; font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: clamp(48px, 10vw, 110px);
+        color: #fcd34d; letter-spacing: 6px; text-shadow: 0 4px 30px rgba(245, 158, 11, 0.6); opacity: 0; transform: scale(0.6);
+        transition: opacity 0.25s ease, transform 0.35s cubic-bezier(.2,1.6,.4,1); pointer-events: none; }
+      .goal-text.show { opacity: 1; transform: scale(1); }
       .rotate-icon { font-size: 54px; margin-bottom: 14px; animation: spin 2.2s ease-in-out infinite; }
       @keyframes spin { 0%, 20% { transform: rotate(0deg); } 60%, 100% { transform: rotate(-90deg); } }
       #fs-button { position: fixed; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 10px;
@@ -45,9 +87,23 @@
     <canvas id="unity-canvas" tabindex="-1"></canvas>
 
     <div id="loading" class="overlay show">
-      <div class="title">FOOTBALL FIGHT TACTICS</div>
-      <div class="bar"><div class="fill" id="fill"></div></div>
-      <div class="pct" id="pct">Yükleniyor…</div>
+      <div class="brand">FOOTBALL FIGHT TACTICS</div>
+      <div class="sub" id="sub">Taktik · Sinerji · Saha Düellosu</div>
+      <div class="pitch" id="pitch">
+        <div class="lit" id="lit"></div>
+        <div class="line"></div><div class="circle"></div><div class="box l"></div><div class="box r"></div>
+        <div class="goal" id="goal"></div>
+        <svg class="ball" id="ball" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="47" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+          <polygon points="50,30 69,44 62,66 38,66 31,44" fill="#0f172a"/>
+          <path d="M50 3 L50 30 M69 44 L93 36 M62 66 L77 90 M38 66 L23 90 M31 44 L7 36" stroke="#0f172a" stroke-width="3"/>
+          <path d="M40 4 L50 12 L60 4 Z M89 25 L86 38 L97 44 Z M84 85 L72 82 L72 95 Z M16 85 L28 82 L28 95 Z M11 25 L14 38 L3 44 Z" fill="#0f172a"/>
+        </svg>
+      </div>
+      <div class="pct" id="pct">%0</div>
+      <div class="stage" id="stage"></div>
+      <div class="tip" id="tip"></div>
+      <div class="goal-text" id="goaltext">GOL!</div>
     </div>
 
     <!-- Telefon dik tutulunca -->
@@ -135,14 +191,81 @@
 
       var script = document.createElement("script");
       script.src = buildUrl + "/WebGL.loader.js";
-      script.onload = function () {
-        createUnityInstance(canvas, config, function (progress) {
-          document.getElementById("fill").style.width = (100 * progress) + "%";
-          document.getElementById("pct").textContent = "Yükleniyor… %" + Math.round(100 * progress);
-        }).then(function () {
-          show("loading", false);
+      // ---- Yükleme: dil, aşama, ipuçları, kaleye yuvarlanan top ----
+      var tr = /^tr/i.test(navigator.language || "");
+      var T = tr ? {
+        sub: "Taktik · Sinerji · Saha Düellosu", download: "Stadyum hazırlanıyor…", init: "Oyuncular ısınıyor…",
+        ready: "Hakem düdüğü çalmak üzere!", goal: "GOL!", pct: function (p) { return "%" + p; },
+        tips: [
+          "Aynı oyuncudan <b>3 tane</b> topla: birleşip <b>2 yıldıza</b> yükselir.",
+          "Elinde biriken her <b>10 altın</b> için tur başında <b>+1 faiz</b> kazanırsın.",
+          "Aynı mevki ya da stilden oyuncular sahada birlikteyken <b>sinerji</b> açılır.",
+          "İki <b>eşya parçasını</b> aynı futbolcuya verirsen güçlü bir eşyaya dönüşür.",
+          "<b>Transfer Döngüsü</b>nde canı en düşük olan önce seçer.",
+          "Seviye atladıkça sahaya <b>daha çok oyuncu</b> koyabilirsin."
+        ]
+      } : {
+        sub: "Tactics · Synergy · Pitch Duels", download: "Preparing the stadium…", init: "Players are warming up…",
+        ready: "The referee is about to blow the whistle!", goal: "GOAL!", pct: function (p) { return p + "%"; },
+        tips: [
+          "Collect <b>3 copies</b> of a player: they merge into <b>2 stars</b>.",
+          "You earn <b>+1 interest</b> each round for every <b>10 gold</b> you save.",
+          "Players of the same position or style unlock <b>synergies</b> together on the field.",
+          "Give two <b>item components</b> to the same player to build a powerful item.",
+          "In the <b>Transfer Carousel</b>, lowest health picks first.",
+          "Level up to put <b>more players</b> on the field."
+        ]
+      };
+      document.documentElement.lang = tr ? "tr" : "en";
+      document.getElementById("sub").textContent = T.sub;
+      document.getElementById("goaltext").textContent = T.goal;
+
+      var tipEl = document.getElementById("tip"), tipIndex = Math.floor(Math.random() * T.tips.length);
+      function nextTip() {
+        tipEl.style.opacity = 0;
+        setTimeout(function () { tipEl.innerHTML = T.tips[tipIndex]; tipIndex = (tipIndex + 1) % T.tips.length; tipEl.style.opacity = 1; }, 400);
+      }
+      nextTip();
+      var tipTimer = setInterval(nextTip, 3800);
+
+      // Gösterilen ilerleme hedefe yumuşakça yaklaşır; top yuvarlanır (dönüş = yol / yarıçap)
+      var target = 0, shown = 0, done = false;
+      var pitch = document.getElementById("pitch"), ball = document.getElementById("ball"), lit = document.getElementById("lit");
+      var pctEl = document.getElementById("pct"), stageEl = document.getElementById("stage");
+      function frame() {
+        shown += (target - shown) * 0.12;
+        if (Math.abs(target - shown) < 0.001) shown = target;
+        var w = pitch.clientWidth, x = 14 + (w - 14) * shown; // %100'de kale çizgisinin ötesine (ağlara)
+        ball.style.transform = "translateX(" + x + "px) rotate(" + (x / 15 * 57.3) + "deg)";
+        lit.style.width = Math.min(w, x) + "px";
+        var p = Math.round(shown * 100);
+        pctEl.textContent = T.pct(p);
+        stageEl.textContent = shown < 0.9 ? T.download : (shown < 0.999 ? T.init : T.ready);
+        if (!done) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+
+      function finishLoading() {
+        target = 1;
+        // Top ağlara ulaşınca "GOL!", sonra ekran yumuşakça kaybolur
+        setTimeout(function () {
+          document.getElementById("goal").classList.add("net");
+          document.getElementById("goaltext").classList.add("show");
+        }, 450);
+        setTimeout(function () {
+          var l = document.getElementById("loading");
+          l.classList.add("hide");
+          setTimeout(function () { show("loading", false); l.classList.remove("hide"); done = true; clearInterval(tipTimer); }, 520);
           updateFsButton();
           canvas.focus();
+        }, 1150);
+      }
+
+      script.onload = function () {
+        createUnityInstance(canvas, config, function (progress) {
+          target = Math.max(target, Math.min(progress, 0.99));
+        }).then(function () {
+          finishLoading();
         }).catch(function (message) { showError(message); });
       };
       document.body.appendChild(script);
